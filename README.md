@@ -41,3 +41,17 @@ http://127.0.0.1:8000/docs
 ```
 
 to test the API using the Swagger UI.
+
+## Frontend (React + TypeScript)
+
+The frontend lives in `frontend/` and displays tasks from the API. Start the API
+as described above, then open a second terminal and run:
+
+```bash
+cd frontend
+pnpm install
+pnpm dev
+```
+
+Open the frontend at `http://localhost:5173`. During development, Vite forwards
+requests from `/api` to the FastAPI server at `http://127.0.0.1:8000`.
