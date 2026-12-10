@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Task } from './types'
 import './App.css'
+import { Link } from 'react-router'
 
 const API_URL = `${import.meta.env.VITE_API_BASE_URL ?? '/api'}/tasks/?limit=100`
 
@@ -48,6 +49,9 @@ function App() {
 
   return (
     <div className="app-shell">
+
+
+
       <aside className="sidebar">
         <a className="brand" href="#start" aria-label="Taskflow Startseite">
           <span className="brand-mark" aria-hidden="true">✓</span>
@@ -56,16 +60,20 @@ function App() {
 
         <p className="nav-label">MENÜ</p>
         <nav aria-label="Hauptnavigation">
-          <a className="nav-link active" href="#aufgaben"><span aria-hidden="true">▦</span> Übersicht</a>
-          <a className="nav-link" href="#aufgaben"><span aria-hidden="true">☷</span> Meine Aufgaben</a>
+          <Link to="/" className="nav-link active"><span aria-hidden="true">▦</span> Übersicht</Link>
+          <Link to="/aufgaben" className="nav-link active"><span aria-hidden="true">☷</span> Meine Aufgaben</Link>
         </nav>
 
         <div className="sidebar-note">
           <span className="note-icon" aria-hidden="true">✦</span>
-          <p>Schritt für Schritt kommst du ans Ziel.</p>
+          <p>Keep working</p>
         </div>
         <div className="profile"><span className="avatar">T</span><span>Mein Bereich<br /><small>Persönlicher Bereich</small></span></div>
       </aside>
+
+
+
+
 
       <main className="main-content" id="start">
         <header className="topbar">
@@ -73,16 +81,20 @@ function App() {
           <span className="today-label">DEIN TASK-MANAGER</span>
         </header>
 
+
+
         <section className="page-heading" id="aufgaben">
           <div>
-            <p className="eyebrow">GUTEN TAG 👋</p>
+            <p className="eyebrow">Hi! 👋</p>
             <h1>Meine Aufgaben</h1>
             <p className="subtitle">Ein klarer Kopf beginnt mit einem guten Überblick.</p>
           </div>
-          <button className="primary-button" type="button" disabled title="Aufgaben anlegen kommt als nächster Schritt">
+          <button className="primary-button" type="button" title="Aufgaben anlegen kommt als nächster Schritt">
             <span aria-hidden="true">＋</span> Neue Aufgabe
           </button>
         </section>
+
+
 
         <section className="summary-grid" aria-label="Aufgabenübersicht">
           <article className="summary-card">
@@ -100,6 +112,9 @@ function App() {
             <div><p>Dein Fokus</p><strong>Eine Sache nach der anderen.</strong></div>
           </article>
         </section>
+
+
+
 
         <section className="task-section" aria-labelledby="task-heading">
           <div className="section-heading">
@@ -130,6 +145,9 @@ function App() {
             </ul>
           )}
         </section>
+
+
+        
 
         <footer className="page-footer">Taskflow <span>·</span> Deine Aufgaben, an einem Ort.</footer>
       </main>
