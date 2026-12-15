@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { use, useEffect, useState } from 'react'
 import type { Task } from './types'
 import './App.css'
 import { Link } from 'react-router'
+
+
 
 const API_URL = `${import.meta.env.VITE_API_BASE_URL ?? '/api'}/tasks/?limit=100`
 
@@ -15,10 +17,20 @@ function formatDueDate(value: string | null) {
   }).format(new Date(`${value}T00:00:00`))
 }
 
+
+
 function App() {
+
   const [tasks, setTasks] = useState<Task[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [showForm, setShowForm] = useState(false)
+  const[title, setTitle] = useState('')
+  const[priority, setPriority] = useState(1)
+  const[description, setDescription] = useState('')
+  const[due_date, setDueDate] = useState('')
+
+
 
   useEffect(() => {
     const controller = new AbortController()
@@ -46,6 +58,49 @@ function App() {
 
   const openCount = tasks.filter((task) => !task.completed).length
   const completedCount = tasks.length - openCount
+
+
+
+  async function handleSubmit(event:React.SubmitEvent<HTMLFormElement>) {
+    event.preventDefault()
+    try {
+      const response = await fetch('/api/tasks/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          title,
+          priority,
+          description: description || null,
+          due_date: due_date || null,
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error(`Die Aufgabe konnte nicht gespeichert werden. Status: ${response.status}`)
+      }
+
+      const tasksResponse = await fetch(API_URL)
+
+      if (!tasksResponse.ok) {
+        throw new Error('Die Aufgabe wurde gespeichert, aber die Liste konnte nicht neu geladen werden.')
+      }
+
+      const updatedTasks: Task[] = await tasksResponse.json()
+      setTasks(updatedTasks.sort((first, second) => first.priority - second.priority))
+
+      setShowForm(false)
+      setTitle('')
+      setPriority(1)
+      setDescription('')
+      setDueDate('')
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : 'Ein unbekannter Fehler ist aufgetreten.')
+    }
+  }
+
+
 
   return (
     <div className="app-shell">
@@ -89,9 +144,36 @@ function App() {
             <h1>Meine Aufgaben</h1>
             <p className="subtitle">Ein klarer Kopf beginnt mit einem guten Überblick.</p>
           </div>
-          <button className="primary-button" type="button" title="Aufgaben anlegen kommt als nächster Schritt">
+          <button className="primary-button" type="button" title="Junge überleg nicht so viel klick einfach" onClick={() => setShowForm(true)}>
             <span aria-hidden="true">＋</span> Neue Aufgabe
           </button>
+        
+          {showForm && (
+            <div className="modal-overlay" onClick={() => setShowForm(false)}>
+            {/* e.stopPropagation() verhindert, dass ein Klick ins Fenster selbst es schließt */}
+              <div className="modal-fenster" onClick={(e) => e.stopPropagation()}>
+
+                <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap:'12px'}}>
+                  <h2 style={{margin: 0}}>Neue Aufgabe anlegen</h2>
+
+                </div>
+
+                <form onSubmit={handleSubmit}>
+                  <label htmlFor="task-title">Titel</label>
+                  <input id="task-title" type="text" value={title} onChange={(event) => setTitle(event.target.value)} /> <br />
+                  <label htmlFor="task-priority">Priorität</label>
+                  <input id="task-priority" type="number" value={priority} onChange={(event) => setPriority(Number(event.target.value))} /> <br />
+                  <label htmlFor="task-description">Beschreibung</label>
+                  <input id="task-description" type="text" value={description} onChange={(event) => setDescription(event.target.value)} /> <br />
+                  <label htmlFor="task-due_date">Fälligkeitsdatum</label>
+                  <input id="task-due_date" type="date" value={due_date} onChange={(event) => setDueDate(event.target.value)} /> <br />
+                  <button type="submit">Speichern</button>
+                  <button type="button" onClick={() => setShowForm(false)}> Abbrechen </button>
+                </form>
+
+              </div>
+            </div>
+          )}
         </section>
 
 

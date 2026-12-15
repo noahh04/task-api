@@ -28,6 +28,30 @@ h1 { margin-bottom: 8px; color: #21332a; font-size: clamp(29px, 3.2vw, 39px); fo
 .primary-button { min-height: 43px; padding: 0 17px; border: 0; border-radius: 9px; background: #4c8062; color: #fff; font-size: 12px; font-weight: 600; }
 .primary-button:disabled { cursor: not-allowed; opacity: .65; }
 .primary-button span { margin-right: 5px; font-size: 18px; vertical-align: -1px; }
+/* Dunkler Hintergrund über der gesamten Seite */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items:center;
+  z-index: 1000;
+}
+
+/* Das eigentliche kleine Subfenster in der Mitte */
+.modal-fenster {
+  background-color: rgb(175, 198, 177);
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
 .summary-grid { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 15px; }
 .summary-card { display: flex; min-height: 102px; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid #e8ebe5; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px #20352d08; }
 .summary-icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 12px; font-size: 18px; }
