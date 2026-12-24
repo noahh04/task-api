@@ -61,46 +61,6 @@ function App() {
 
 
 
-  async function handleSubmit(event:React.SubmitEvent<HTMLFormElement>) {
-    event.preventDefault()
-    try {
-      const response = await fetch('/api/tasks/', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          title,
-          priority,
-          description: description || null,
-          due_date: due_date || null,
-        }),
-      })
-
-      if (!response.ok) {
-        throw new Error(`Die Aufgabe konnte nicht gespeichert werden. Status: ${response.status}`)
-      }
-
-      const tasksResponse = await fetch(API_URL)
-
-      if (!tasksResponse.ok) {
-        throw new Error('Die Aufgabe wurde gespeichert, aber die Liste konnte nicht neu geladen werden.')
-      }
-
-      const updatedTasks: Task[] = await tasksResponse.json()
-      setTasks(updatedTasks.sort((first, second) => first.priority - second.priority))
-
-      setShowForm(false)
-      setTitle('')
-      setPriority(1)
-      setDescription('')
-      setDueDate('')
-    } catch (submitError) {
-      setError(submitError instanceof Error ? submitError.message : 'Ein unbekannter Fehler ist aufgetreten.')
-    }
-  }
-
-
 
   return (
     <div className="app-shell">
@@ -144,36 +104,6 @@ function App() {
             <h1>Meine Aufgaben</h1>
             <p className="subtitle">Ein klarer Kopf beginnt mit einem guten Überblick.</p>
           </div>
-          <button className="primary-button" type="button" title="Junge überleg nicht so viel klick einfach" onClick={() => setShowForm(true)}>
-            <span aria-hidden="true">＋</span> Neue Aufgabe
-          </button>
-        
-          {showForm && (
-            <div className="modal-overlay" onClick={() => setShowForm(false)}>
-            {/* e.stopPropagation() verhindert, dass ein Klick ins Fenster selbst es schließt */}
-              <div className="modal-fenster" onClick={(e) => e.stopPropagation()}>
-
-                <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap:'12px'}}>
-                  <h2 style={{margin: 0}}>Neue Aufgabe anlegen</h2>
-
-                </div>
-
-                <form onSubmit={handleSubmit}>
-                  <label htmlFor="task-title">Titel</label>
-                  <input id="task-title" type="text" value={title} onChange={(event) => setTitle(event.target.value)} /> <br />
-                  <label htmlFor="task-priority">Priorität</label>
-                  <input id="task-priority" type="number" value={priority} onChange={(event) => setPriority(Number(event.target.value))} /> <br />
-                  <label htmlFor="task-description">Beschreibung</label>
-                  <input id="task-description" type="text" value={description} onChange={(event) => setDescription(event.target.value)} /> <br />
-                  <label htmlFor="task-due_date">Fälligkeitsdatum</label>
-                  <input id="task-due_date" type="date" value={due_date} onChange={(event) => setDueDate(event.target.value)} /> <br />
-                  <button type="submit">Speichern</button>
-                  <button type="button" onClick={() => setShowForm(false)}> Abbrechen </button>
-                </form>
-
-              </div>
-            </div>
-          )}
         </section>
 
 
@@ -193,39 +123,6 @@ function App() {
             <span className="summary-icon focus-icon" aria-hidden="true">✦</span>
             <div><p>Dein Fokus</p><strong>Eine Sache nach der anderen.</strong></div>
           </article>
-        </section>
-
-
-
-
-        <section className="task-section" aria-labelledby="task-heading">
-          <div className="section-heading">
-            <div><h2 id="task-heading">Deine Liste</h2><p>Nach Priorität sortiert</p></div>
-            <span className="task-count">{isLoading ? 'Lade Aufgaben …' : `${tasks.length} ${tasks.length === 1 ? 'Aufgabe' : 'Aufgaben'}`}</span>
-          </div>
-
-          {isLoading && <div className="state-panel"><span className="spinner" /> Aufgaben werden geladen …</div>}
-          {!isLoading && error && <div className="state-panel error-panel" role="alert">{error}</div>}
-          {!isLoading && !error && tasks.length === 0 && (
-            <div className="state-panel empty-panel"><span className="empty-icon">☷</span><strong>Hier ist noch Platz für deine erste Aufgabe.</strong><span>Deine Aufgaben erscheinen hier, sobald du sie über die API angelegt hast.</span></div>
-          )}
-
-          {!isLoading && !error && tasks.length > 0 && (
-            <ul className="task-list">
-              {tasks.map((task) => (
-                <li className={`task-row${task.completed ? ' completed' : ''}`} key={task.id}>
-                  <span className="priority" aria-label={`Priorität ${task.priority}`}>{String(task.priority).padStart(2, '0')}</span>
-                  <span className="task-check" aria-hidden="true">{task.completed ? '✓' : ''}</span>
-                  <div className="task-copy">
-                    <h3>{task.title}</h3>
-                    <p>{task.description || 'Keine Beschreibung'}</p>
-                  </div>
-                  <span className={`status-pill ${task.completed ? 'status-done' : 'status-open'}`}>{task.completed ? 'Erledigt' : 'Offen'}</span>
-                  <span className="due-date">{formatDueDate(task.due_date)}</span>
-                </li>
-              ))}
-            </ul>
-          )}
         </section>
 
 

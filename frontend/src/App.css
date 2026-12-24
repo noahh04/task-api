@@ -25,7 +25,7 @@ h1, h2, h3, p { margin-top: 0; }
 h1, h2 { font-family: Manrope, sans-serif; }
 h1 { margin-bottom: 8px; color: #21332a; font-size: clamp(29px, 3.2vw, 39px); font-weight: 700; letter-spacing: -1.6px; }
 .subtitle { margin-bottom: 0; color: #829087; font-size: 14px; }
-.primary-button { min-height: 43px; padding: 0 17px; border: 0; border-radius: 9px; background: #4c8062; color: #fff; font-size: 12px; font-weight: 600; }
+.primary-button { min-height: 43px; padding: 0 17px; border: 0; border-radius: 9px; background: #4c8062; color: #fff; font-size: 12px; font-weight: 600; flex-shrink: 0; white-space: nowrap;}
 .primary-button:disabled { cursor: not-allowed; opacity: .65; }
 .primary-button span { margin-right: 5px; font-size: 18px; vertical-align: -1px; }
 /* Dunkler Hintergrund über der gesamten Seite */
@@ -66,7 +66,7 @@ h2 { margin-bottom: 4px; color: #293b31; font-size: 19px; letter-spacing: -.4px;
 .section-heading p { margin: 0; color: #939d95; font-size: 11px; }
 .task-count { padding-bottom: 3px; color: #8b968d; font-size: 11px; }
 .task-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.task-row { display: grid; grid-template-columns: 36px 22px minmax(120px, 1fr) auto minmax(112px, 145px); align-items: center; gap: 13px; min-height: 76px; padding: 12px 17px; border: 1px solid #e8ebe5; border-radius: 11px; background: #fff; box-shadow: 0 3px 12px #20352d06; }
+.task-row { display: grid; grid-template-columns: 36px 22px minmax(120px, 1fr) auto auto; align-items: center; gap: 13px; min-height: 76px; padding: 12px 17px; border: 1px solid #e8ebe5; border-radius: 11px; background: #fff; box-shadow: 0 3px 12px #20352d06; }
 .priority { color: #9a8060; font-family: Manrope, sans-serif; font-size: 12px; font-weight: 700; text-align: center; }
 .task-check { display: grid; width: 20px; height: 20px; place-items: center; border: 1px solid #cdd7cf; border-radius: 50%; color: #4c8062; font-size: 12px; }
 .task-copy { min-width: 0; }

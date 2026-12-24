@@ -1,0 +1,12 @@
+.section-heading {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
+}
+
+.primary-button { min-height: 43px; padding: 0 17px; border: 0; border-radius: 9px; background: #4c8062; color: #fff; font-size: 12px; font-weight: 600; flex-shrink: 0; white-space: nowrap;}
+
+.section-heading .primary-button {
+  margin-left: auto; /* Drückt NUR den Button an den äußersten rechten Rand */
+}
